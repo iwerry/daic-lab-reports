@@ -19,19 +19,19 @@ $cases = @(
     @{
         Id = "restricoes"
         Title = "Poema com regras"
-        Prompt = "Escreva um poema em portugues de exatamente 3 linhas. Cada linha deve ter exatamente 3 palavras. A primeira palavra das linhas deve comecar respectivamente com L, U e A. Tema: uma cidade ao amanhecer. Sem titulo."
+        Prompt = "Escreva um poema em português de exatamente 3 linhas. Cada linha deve ter exatamente 3 palavras. A primeira palavra das linhas deve começar respectivamente com L, U e A. Tema: uma cidade ao amanhecer. Sem titulo."
         Review = "3 linhas, 3 palavras por linha, iniciais L/U/A e tema coerente."
     },
     @{
         Id = "codigo"
         Title = "Rust sob restricoes"
-        Prompt = "Escreva apenas uma funcao Rust soma_pares(nums: &[i32]) -> i64 que some os numeros pares, convertendo para i64 antes de somar. Sem explicacao e sem markdown."
-        Review = "Assinatura correta, filtro de pares, conversao para i64 e soma. Compile separadamente para confirmar."
+        Prompt = "Escreva apenas uma função Rust soma_pares(nums: &[i32]) -> i64 que some os números pares, convertendo para i64 antes de somar. Sem explicação e sem markdown."
+        Review = "Assinatura correta, filtro de pares, conversão para i64 e soma. Compile separadamente para confirmar."
     },
     @{
         Id = "criatividade"
         Title = "Microficcao"
-        Prompt = "Escreva uma microficcao em portugues de exatamente duas frases. Inclua as palavras relogio, chuva e biblioteca. Na segunda frase revele uma surpresa ligada a primeira. Sem titulo."
+        Prompt = "Escreva uma microficcao em português de exatamente duas frases. Inclua as palavras relógio, chuva e biblioteca. Na segunda frase revele uma surpresa ligada a primeira. Sem titulo."
         Review = "Duas frases, as tres palavras e uma surpresa coerente com a primeira frase."
     }
 )
