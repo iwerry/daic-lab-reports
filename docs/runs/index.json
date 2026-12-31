@@ -1,11 +1,19 @@
 [
-  {
-    "id": "20261231-session-bench-DAIC01-01",
-    "file": "20261231-session-bench-DAIC01-01.txt",
-    "task": "session-bench",
-    "version": "0.11.9",
-    "started": null,
-    "recorded_at": "2026-12-31T16:19:43-03:00",
-    "exit_code": null
-  }
+    {
+        "id":  "20261231T192644646Z-8ae2e27a",
+        "file":  "20261231T192644646Z-8ae2e27a.txt",
+        "task":  "session-bench",
+        "version":  "0.11.9",
+        "started":  "2026-12-31T16:26:44.6467149-03:00",
+        "exit_code":  0
+    },
+    {
+        "id":  "20261231-session-bench-DAIC01-01",
+        "file":  "20261231-session-bench-DAIC01-01.txt",
+        "task":  "session-bench",
+        "version":  "0.11.9",
+        "started":  null,
+        "recorded_at":  "2026-12-31T16:19:43-03:00",
+        "exit_code":  null
+    }
 ]
