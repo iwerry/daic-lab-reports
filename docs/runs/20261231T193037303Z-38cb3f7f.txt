@@ -1,0 +1,25 @@
+DAIC run
+schema=1
+collector_version=1.0.0
+runtime_binary_sha256=7E66AFCDB0744E62C96C2DEEE41CFC0BBCE5FADDF1DE5073C4F0557E076A21E7
+id=20261231T193037303Z-38cb3f7f
+task=generation-compare
+runtime_version=0.11.9
+started=2026-12-31T16:30:37.3036087-03:00
+ended=2026-12-31T16:31:03.6158188-03:00
+exit_code=1
+phase=run
+git_revision=unavailable
+git_dirty=unknown
+model_file=Qwen3-4B-Q4_K_M.gguf
+prompt_sha256=915D0B063C1B0BEEC8E908B89197ED56634627B8504CD636AF581B414EE9CBF0
+cargo_lock_sha256=6C2ED5489ECA73D7504B270712E9F0D0C954C2860B1A8BC5BED1B4A7B7AA8407
+elapsed_seconds=26.312
+backend=cuda_requested
+requested_tokens=16
+
+Metrics:
+Prefill convencional 2.627 s | residente 2.374 s
+Decode convencional 6.544 s | residente 5.702 s
+Decode tokens/s convencional 2.292 | residente 2.631
+Top1 iguais: 16/16 | maior L2: 0.06374632
