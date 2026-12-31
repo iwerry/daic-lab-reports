@@ -5,6 +5,7 @@ param(
     [string]$Root = "D:\WWW\DAIC",
     [string]$Model = "D:\Models\Qwen3-4B-Q4_K_M.gguf",
     [string]$Prompt = "Explique o que é Rust.",
+    [ValidateSet("ad-hoc","logica","restricoes","codigo","criatividade")][string]$Scenario = "ad-hoc",
     [ValidateRange(1,64)][int]$Tokens = 16,
     [ValidateRange(1,65536)][int]$VramMiB = 3072,
     [ValidateRange(-1,10000)][int]$Layer = -1,
@@ -119,7 +120,7 @@ $ended = [DateTimeOffset]::Now
 $raw = $lines -join [Environment]::NewLine
 [IO.File]::WriteAllText((Join-Path $runDir "raw.txt"),$raw,$utf8)
 $metadata = [ordered]@{
-    id=$id; task=$Task; runtime_version=$version
+    id=$id; task=$Task; scenario=$Scenario; runtime_version=$version
     started=$started.ToString("o"); ended=$ended.ToString("o")
     exit_code=$exitCode; phase=$phase; git_revision=$revision; git_dirty=$dirty
     cargo_lock_sha256=$lockHash; program=$program; arguments=$nativeArgs
@@ -194,13 +195,13 @@ if ($phase -eq "run" -and $Task -notin @("build","test") -and (Test-Path -Litera
     $binaryHash = (Get-FileHash -LiteralPath $exe -Algorithm SHA256).Hash
 }
 $public = @(
-    "DAIC run", "schema=1", "collector_version=1.1.2", "machine_id=DAIC01", "runtime_binary_sha256=$binaryHash", "id=$id", "task=$Task", "runtime_version=$version",
+    "DAIC run", "schema=1", "collector_version=1.1.3", "machine_id=DAIC01", "runtime_binary_sha256=$binaryHash", "id=$id", "task=$Task", "runtime_version=$version",
     "started=$($started.ToString('o'))", "ended=$($ended.ToString('o'))",
     "exit_code=$exitCode", "phase=$phase", "git_revision=$revision", "git_dirty=$dirty",
     "model_file=$modelName", "prompt_sha256=$promptHash",
     "cargo_lock_sha256=$lockHash", "elapsed_seconds=$($metadata.elapsed_seconds)",
     "backend=$(if ($Task -in @('build','test')) { 'cargo' } elseif ($Cpu) { 'cpu' } else { 'cuda_requested' })",
-    "requested_tokens=$Tokens",
+    "requested_tokens=$Tokens", "scenario=$Scenario",
     "requested_layer=$Layer", "requested_batch=$Batch", "all_layers=$AllLayers",
     "", "Metrics:"
 ) + @($metrics)
