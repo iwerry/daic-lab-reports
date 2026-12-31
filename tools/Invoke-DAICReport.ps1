@@ -194,7 +194,7 @@ if ($phase -eq "run" -and $Task -notin @("build","test") -and (Test-Path -Litera
     $binaryHash = (Get-FileHash -LiteralPath $exe -Algorithm SHA256).Hash
 }
 $public = @(
-    "DAIC run", "schema=1", "collector_version=1.1.1", "machine_id=DAIC01", "runtime_binary_sha256=$binaryHash", "id=$id", "task=$Task", "runtime_version=$version",
+    "DAIC run", "schema=1", "collector_version=1.1.2", "machine_id=DAIC01", "runtime_binary_sha256=$binaryHash", "id=$id", "task=$Task", "runtime_version=$version",
     "started=$($started.ToString('o'))", "ended=$($ended.ToString('o'))",
     "exit_code=$exitCode", "phase=$phase", "git_revision=$revision", "git_dirty=$dirty",
     "model_file=$modelName", "prompt_sha256=$promptHash",
