@@ -1,5 +1,14 @@
 [
     {
+        "id":  "20261231T200840279Z-8259ae03",
+        "file":  "20261231T200840279Z-8259ae03.txt",
+        "task":  "session-bench",
+        "scenario":  "restricoes",
+        "version":  "0.11.9",
+        "started":  "2026-12-31T17:08:40.2799571-03:00",
+        "exit_code":  0
+    },
+    {
         "id":  "20261231T200703567Z-e24c7a37",
         "file":  "20261231T200703567Z-e24c7a37.txt",
         "task":  "session-bench",

@@ -1,0 +1,37 @@
+DAIC run
+schema=1
+collector_version=1.1.3
+machine_id=DAIC01
+runtime_binary_sha256=7E66AFCDB0744E62C96C2DEEE41CFC0BBCE5FADDF1DE5073C4F0557E076A21E7
+id=20261231T200840279Z-8259ae03
+task=session-bench
+runtime_version=0.11.9
+started=2026-12-31T17:08:40.2799571-03:00
+ended=2026-12-31T17:10:10.0392784-03:00
+exit_code=0
+phase=run
+git_revision=unavailable
+git_dirty=unknown
+model_file=Qwen3-4B-Q4_K_M.gguf
+prompt_sha256=D9D23A7554637995DB3B64EFF1B9ECDDEE8024E633FA3527B6B47AC99E5E514A
+cargo_lock_sha256=6C2ED5489ECA73D7504B270712E9F0D0C954C2860B1A8BC5BED1B4A7B7AA8407
+elapsed_seconds=89.759
+backend=cuda_requested
+requested_tokens=64
+scenario=restricoes
+requested_layer=-1
+requested_batch=1
+all_layers=False
+
+Metrics:
+CUDA ativo: 36 camadas, 2375 MiB de pesos
+Preparação: 7.999 s
+Execução 1: entrada 63 | reutilizados 0 | gerados 64 | total 52.087 s
+Prefill: 23.484 s | geração: 28.603 s
+Primeiro token: 23.484 s
+Velocidade após primeiro token: 2.203 tokens/s
+Execução 2: entrada 63 | reutilizados 62 | gerados 64 | total 28.996 s
+Prefill: 0.438 s | geração: 28.558 s
+Primeiro token: 0.439 s
+Velocidade após primeiro token: 2.206 tokens/s
+CUDA: 19568 uploads de entrada, 14580 reutilizações
