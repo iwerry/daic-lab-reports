@@ -1,0 +1,6 @@
+metrica,valor,unidade,origem
+testes_aprovados,35,testes,DAIC01 2026-12-31
+build_release,106,segundos,DAIC01 2026-12-31
+pesos_cuda,2375,MiB,DAIC01 2026-12-31
+prefill_serial,2.933,segundos,DAIC01 2026-12-31
+prefill_lote8,2.556,segundos,DAIC01 2026-12-31
