@@ -1,5 +1,14 @@
 [
     {
+        "id":  "20261231T201142959Z-87015e55",
+        "file":  "20261231T201142959Z-87015e55.txt",
+        "task":  "session-bench",
+        "scenario":  "criatividade",
+        "version":  "0.11.9",
+        "started":  "2026-12-31T17:11:42.9590763-03:00",
+        "exit_code":  0
+    },
+    {
         "id":  "20261231T201015021Z-a89fff65",
         "file":  "20261231T201015021Z-a89fff65.txt",
         "task":  "session-bench",
