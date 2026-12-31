@@ -1,0 +1,33 @@
+DAIC run
+schema=1
+collector_version=manual
+id=20261231-session-bench-DAIC01-01
+task=session-bench
+runtime_version=0.11.9
+execution_date_reported=2026-12-31
+started=not_reported
+recorded_at=2026-12-31T16:19:43-03:00
+model_file=Qwen3-4B-Q4_K_M.gguf
+backend=cuda
+requested_tokens=16
+exit_code=not_reported
+
+Metrics:
+CUDA ativo: 36 camadas, 2375 MiB de pesos
+Preparação: 8.174 s
+Execução 1: entrada 7 | reutilizados 0 | gerados 16 | total 9.202 s
+Prefill: 2.633 s | geração: 6.569 s
+Primeiro token: 2.634 s
+Velocidade após primeiro token: 2.284 tokens/s
+Execução 2: entrada 7 | reutilizados 6 | gerados 16 | total 6.876 s
+Prefill: 0.434 s | geração: 6.441 s
+Primeiro token: 0.435 s
+Velocidade após primeiro token: 2.329 tokens/s
+CUDA: 4640 uploads de entrada, 3456 reutilizações
+
+Analysis:
+Input prefix reuse: 6/7 tokens on second run.
+Prefill reduction: 83.52% for this repeated prompt.
+The output reached the requested 16-token limit. Quality was not evaluated.
+One process, two runs. Prompt text and output omitted from public report.
+Source: terminal output supplied by the user.
