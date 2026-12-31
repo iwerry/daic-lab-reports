@@ -16,17 +16,14 @@ jobs:
       - name: Parse PowerShell
         shell: pwsh
         run: |
-          $tokens = $null
-          $errors = $null
-          [System.Management.Automation.Language.Parser]::ParseFile(
-            (Resolve-Path 'tools/Invoke-DAICReport.ps1').Path,
-            [ref]$tokens, [ref]$errors
-          ) | Out-Null
-          [System.Management.Automation.Language.Parser]::ParseFile(
-            (Resolve-Path 'tools/Invoke-DAICYearEnd.ps1').Path,
-            [ref]$tokens, [ref]$errors
-          ) | Out-Null
-          if ($errors.Count) {
-            $errors | ForEach-Object { Write-Error $_.Message }
-            exit 1
+          foreach ($file in @('tools/Invoke-DAICReport.ps1','tools/Invoke-DAICYearEnd.ps1')) {
+            $tokens = $null
+            $errors = $null
+            [System.Management.Automation.Language.Parser]::ParseFile(
+              (Resolve-Path $file).Path, [ref]$tokens, [ref]$errors
+            ) | Out-Null
+            if ($errors.Count) {
+              $errors | ForEach-Object { Write-Error $_.Message }
+              exit 1
+            }
           }
