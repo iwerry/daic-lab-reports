@@ -1,0 +1,25 @@
+DAIC run
+schema=1
+collector_version=1.1.0
+runtime_binary_sha256=7E66AFCDB0744E62C96C2DEEE41CFC0BBCE5FADDF1DE5073C4F0557E076A21E7
+id=20261231T193603684Z-fcbc9e31
+task=ffn-check
+runtime_version=0.11.9
+started=2026-12-31T16:36:03.6847042-03:00
+ended=2026-12-31T16:36:09.8224094-03:00
+exit_code=0
+phase=run
+git_revision=unavailable
+git_dirty=unknown
+model_file=Qwen3-4B-Q4_K_M.gguf
+prompt_sha256=not_applicable
+cargo_lock_sha256=6C2ED5489ECA73D7504B270712E9F0D0C954C2860B1A8BC5BED1B4A7B7AA8407
+elapsed_seconds=6.138
+backend=cuda_requested
+requested_tokens=16
+requested_layer=0
+requested_batch=1
+all_layers=False
+
+Metrics:
+FFN residente | camada 0 | lote 1 | erro L2 relativo 0.00000037
