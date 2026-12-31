@@ -241,7 +241,7 @@ if (!$LocalOnly) {
     if (Test-Path -LiteralPath $indexPath) {
         $existing = Get-Content -LiteralPath $indexPath -Raw -Encoding UTF8 | ConvertFrom-Json
     }
-    $entry = [pscustomobject]@{id=$id; file="$id.txt"; task=$Task; version=$version; started=$started.ToString("o"); exit_code=$exitCode}
+    $entry = [pscustomobject]@{id=$id; file="$id.txt"; task=$Task; scenario=$Scenario; version=$version; started=$started.ToString("o"); exit_code=$exitCode}
     $entries = @($entry) + @($existing)
     [IO.File]::WriteAllText($indexPath,(ConvertTo-Json -InputObject $entries -Depth 5),$utf8)
     Invoke-ReportGit -Arguments @("add","--","docs/runs/$id.txt","docs/runs/index.json")
