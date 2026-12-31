@@ -1,5 +1,13 @@
 [
     {
+        "id":  "20261231T193546965Z-2e1df4fb",
+        "file":  "20261231T193546965Z-2e1df4fb.txt",
+        "task":  "attention-check",
+        "version":  "0.11.9",
+        "started":  "2026-12-31T16:35:46.9656340-03:00",
+        "exit_code":  0
+    },
+    {
         "id":  "20261231T193037303Z-38cb3f7f",
         "file":  "20261231T193037303Z-38cb3f7f.txt",
         "task":  "generation-compare",
