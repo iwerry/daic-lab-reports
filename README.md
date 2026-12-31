@@ -1,9 +1,11 @@
 # Draft AI Lab · Open Chat
 
-Public milestones and roadmap for the DAIC experimental laboratory.
+Relatórios públicos do laboratório experimental DAIC.
 
-- [Português](site/pt.html)
-- [English](site/en.html)
-- [Español](site/es.html)
+**[Abrir painel de evolução no GitHub Pages](https://iwerry.github.io/daic-lab-reports/)**
 
-The static site is in `site/` and can be deployed to Cloudflare Pages with no build step. Reports distinguish experimental results from validated behavior. Private logs and model weights are excluded.
+O painel reúne marcos, benchmarks, planejamento e limitações. Os dados de validação estão em [docs/validacao-DAIC01.md](docs/validacao-DAIC01.md) e [docs/benchmarks.csv](docs/benchmarks.csv).
+
+A publicação usa a pasta `docs/` da branch `main`. As páginas anteriores em `site/` permanecem disponíveis como histórico em [português](site/pt.html), [inglês](site/en.html) e [espanhol](site/es.html).
+
+Não inclua pesos, credenciais, caches ou logs privados neste repositório público.
