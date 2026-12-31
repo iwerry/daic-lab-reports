@@ -1,53 +1,60 @@
 <!doctype html>
-<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>DAIC · Evolução do laboratório</title><link rel="stylesheet" href="style.css"></head>
-<body><header><div class="tag">DAIC · DRAFT AI LAB</div><nav aria-label="Seções"><a href="#resumo">Visão geral</a><a href="#evolucao">Evolução</a><a href="#medidas">Benchmarks</a><a href="#plano">Planejamento</a><a href="#organizacao">Organização</a><a href="#auditoria">Auditoria</a><a href="#rodadas">Rodadas</a><a href="#limites">Limites</a></nav></header>
-<main><section id="resumo"><h1>Evolução do laboratório</h1><p class="muted">Relatório público · 31 de dezembro de 2026 · Runtime experimental em Rust</p>
-<div class="grid"><div class="card"><div class="number">35</div>Testes Rust aprovados no DAIC01</div><div class="card"><div class="number">12,9%</div>Redução do tempo de prefill no teste informado</div><div class="card"><div class="number">2.375 MiB</div>Pesos alocados na GPU no teste CUDA</div></div></section>
-<section id="evolucao"><h2>Evolução</h2>
-<article><h3>GGUF e Qwen3</h3>Leitura e desquantização Q4_K/Q6_K, operações do decoder e geração experimental em CPU.</article>
-<article><h3>v0.9–0.10 · CUDA e sessões</h3>Projeções CUDA opcionais, chat, amostragem e cache KV em sessões.</article>
-<article><h3>v0.11.0–0.11.4 · Chat</h3>Prefill em lote, streaming, cancelamento, idioma, seleção heurística de modo e gestão de contexto.</article>
-<article><h3>v0.11.5–0.11.7 · Operações residentes</h3>Perfil de transferências e tempo por camada, FFN e atenção residentes opcionais. Os registros de desenvolvimento descrevem testes CPU e validações CUDA pendentes no DAIC01.</article>
-<article><h3>v0.11.8 · Comparação do decoder</h3>Registro histórico de 16/16 top-1 iguais e L2 máximo 0,073. O limite era 0,01. A comparação reprovou nessa execução.</article>
-<article><h3>v0.11.9 · Suíte de avaliação</h3>Dez casos de perguntas, relatório incremental e comparação numérica opcional. Qualidade das respostas exige revisão humana.</article>
-</section>
-<section id="medidas"><h2>Benchmarks do DAIC01</h2><p>Windows · GPU3050 · Qwen3-4B-Q4_K_M · uma execução informada.</p>
-<article><h3>Prefill · segundos</h3><div class="row">Serial · 2,933 s<div class="track"><div class="bar" style="width:97.77%"></div></div></div>
-<div class="row">Lote 8 · 2,556 s<div class="track"><div class="bar" style="width:85.2%"></div></div></div><p class="muted">Escala até 3 s. Prompt de 7 tokens. L2 exibido como 0,00000000.</p></article>
-<table><thead><tr><th>Medida</th><th>Resultado</th></tr></thead><tbody>
-<tr><td>Testes Rust</td><td>35 aprovados, 0 falhas</td></tr>
-<tr><td>Build Release</td><td>106 s</td></tr>
-<tr><td>CUDA versus CPU</td><td>Projeções Q e saída aprovadas na precisão exibida</td></tr>
-<tr><td>Geração em tokens/s</td><td>Ainda sem medição informada no DAIC01</td></tr>
-</tbody></table></section>
-<section id="plano"><h2>Planejamento</h2><p><a href="planejamento-atualizado.md">Ver ordem revisada e critérios de cada marco</a></p><table><thead><tr><th>Etapa</th><th>Estado</th></tr></thead><tbody>
-<tr><td>GGUF e runtime</td><td>Implementados e testados experimentalmente</td></tr>
-<tr><td>CUDA</td><td>Projeções e prefill validados no teste informado</td></tr>
-<tr><td>Chat</td><td>Experimental</td></tr>
-<tr><td>Geração e precisão residente</td><td>Repetir comparações e medir velocidade</td></tr>
-<tr><td>Pesquisa, agentes e armazenamento</td><td>Planejados</td></tr>
-<tr><td>Treinamento e LoRA</td><td>Planejados</td></tr></tbody></table></section>
-<section id="organizacao"><h2>Organização e espaço</h2><p>Consolidação concluída em 31/12/2026. O histórico foi preservado.</p><div class="grid"><div class="card"><div class="number">17.784,28 MiB</div>Histórico · 41.559 arquivos</div><div class="card"><div class="number">1.173,50 MiB</div>Projeto ativo · 2.646 arquivos</div><div class="card"><div class="number">24,57 MiB</div>Setup anterior · 101 arquivos</div></div><p>O inventário mede espaço lógico. A análise por tipo de arquivo e a limpeza de caches ainda estão pendentes.</p><p><a href="organizacao-2026-12-31.md">Registro da organização</a> · <a href="validacao-versao-0.11.9.md">Validação da versão 0.11.9</a></p><p>Após corrigir o Cargo.lock a partir do backup, o runtime 0.11.9 compilou e os 35 testes passaram no Windows.</p></section>
-<section id="auditoria"><h2>Organização concluída</h2><div class="grid"><div class="card"><div class="number">15,05 GiB</div>Ganho de espaço livre informado</div><div class="card"><div class="number">22</div>Targets históricos removidos</div><div class="card"><div class="number">17,16 GiB</div>Tamanho lógico dos targets antes da limpeza</div></div><p>O histórico tinha 17,37 GiB antes da limpeza. A diferença entre tamanho lógico e espaço livre recuperado não foi investigada. O código ativo e os modelos ficaram fora da limpeza.</p><p><a href="auditoria-historico-2026-12-31.md">Auditoria inicial</a> · <a href="verificacao-cache-2026-12-31.md">Verificação dos marcadores</a> · <a href="planejamento-atualizado.md">Planejamento revisado</a></p></section>
-<section id="rodadas"><h2>Rodadas de execução</h2><p>Relatórios de texto com versão, horário, métricas e código de saída. Logs completos e respostas permanecem locais.</p>
-<article><h3>Session benchmark · v0.11.9</h3><p>6 de 7 tokens reutilizados. Prefill de 2,633 s para 0,434 s na repetição. Velocidade após o primeiro token de 2,284 e 2,329 tokens/s.</p><p class="muted">Uma sessão informada. A resposta atingiu o limite de 16 tokens. Qualidade ainda não avaliada.</p></article>
-<p><a href="analise-20261231-benchmark.md">Análise das rodadas 0.11.9</a> · Testes Rust: 35 aprovados</p>
-<article><h3>CUDA residente · comparação reprovada</h3><p>Top-1 16/16. L2 máximo 0,06374632 acima do limite 0,01. Decode observado de 2,292 para 2,631 tokens/s, sujeito a aquecimento.</p><p><a href="analise-generation-compare-20261231.md">Análise e diagnóstico</a> · <a href="runs/20261231T193037303Z-38cb3f7f.txt">Relatório da rodada</a></p></article>
-<ul id="recent-runs"><li><a href="runs/20261231-session-bench-DAIC01-01.txt">Registro inicial · session-bench · 0.11.9</a></li></ul>
-<p><a href="runs/index.json">Índice de rodadas em JSON</a> · <a href="https://github.com/iwerry/daic-lab-reports/tree/main/tools">Coletor e instruções</a></p>
-<script>
-fetch('runs/index.json', {cache:'no-store'}).then(r => {if (!r.ok) throw Error(r.status); return r.json()}).then(runs => {
-  if (!Array.isArray(runs) || !runs.length) return;
-  const list = document.getElementById('recent-runs');
-  const items = runs.slice(0, 30).filter(r => typeof r.file === 'string' && /^[A-Za-z0-9_-]+\.txt$/.test(r.file)).map(r => {
-    const li = document.createElement('li'), a = document.createElement('a');
-    a.href = 'runs/' + r.file;
-    a.textContent = [r.started || r.recorded_at || 'horário não informado', r.task, r.version].join(' · ');
-    li.appendChild(a); return li;
-  });
-  if (items.length) list.replaceChildren(...items);
-}).catch(() => {});
-</script></section>
-<section id="limites"><h2>Limites e evidências</h2><p>O projeto aperfeiçoa a inferência com pesos externos. Nenhum treinamento dos pesos foi demonstrado. Resultados de uma sequência têm alcance limitado. A lista de camadas do cuda-check omitiu a camada 22 enquanto o prefill informou 36 camadas. Investigar essa diferença.</p>
-<p>Consulte o <a href="validacao-DAIC01.md">registro da validação</a> e os <a href="benchmarks.csv">dados de benchmark</a>.</p></section>
-</main><footer>Relatório público · DAIC</footer></body></html>
+<html lang="pt-BR">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#111019"><title>DAIC Reports · Draft AI Lab</title><link rel="stylesheet" href="draft-report.css"><script src="dashboard.js" defer></script></head>
+<body>
+<header class="top"><div class="shell top-inner"><a class="brand" href="#inicio">DAIC<span>.</span> <small>DRAFT AI LAB</small></a><nav class="nav" aria-label="Navegação principal"><a href="#resultados">Resultados</a><a href="#evolucao">Evolução</a><a href="#rodadas">Rodadas</a><a href="#plano">Plano</a><a href="#auditoria">Auditoria</a></nav></div></header>
+<main class="shell" id="inicio">
+<section class="hero"><div><p class="eyebrow">Relatório do laboratório</p><h1>DAIC em evolução<span class="dot">.</span></h1><p class="lead">Desenvolvimento do runtime Rust, desempenho na GPU e evidências de cada rodada em um só lugar.</p><a class="action" href="#resultados">Explorar resultados ↓</a></div>
+<div class="hero-art"><svg viewBox="0 0 400 220" role="img" aria-label="Ilustração abstrata de linhas orbitais, identidade visual do laboratório">
+<ellipse cx="200" cy="108" rx="48" ry="20" transform="rotate(-65 200 108)" fill="none" stroke="#ff633c" stroke-width="1.6" opacity="0.45"/>
+<ellipse cx="200" cy="108" rx="52.5" ry="21.8" transform="rotate(-60 200 108)" fill="none" stroke="#ff633c" stroke-width="1.6" opacity="0.47"/>
+<ellipse cx="200" cy="108" rx="57" ry="23.6" transform="rotate(-55 200 108)" fill="none" stroke="#ff633c" stroke-width="1.6" opacity="0.49"/>
+<ellipse cx="200" cy="108" rx="61.5" ry="25.4" transform="rotate(-50 200 108)" fill="none" stroke="#ff633c" stroke-width="1.6" opacity="0.51"/>
+<ellipse cx="200" cy="108" rx="66" ry="27.2" transform="rotate(-45 200 108)" fill="none" stroke="#ff633c" stroke-width="1.6" opacity="0.53"/>
+<ellipse cx="200" cy="108" rx="70.5" ry="29" transform="rotate(-40 200 108)" fill="none" stroke="#ff633c" stroke-width="1.6" opacity="0.55"/>
+<ellipse cx="200" cy="108" rx="75" ry="30.8" transform="rotate(-35 200 108)" fill="none" stroke="#ff633c" stroke-width="1.6" opacity="0.57"/>
+<ellipse cx="200" cy="108" rx="79.5" ry="32.6" transform="rotate(-30 200 108)" fill="none" stroke="#ff633c" stroke-width="1.6" opacity="0.59"/>
+<ellipse cx="200" cy="108" rx="84" ry="34.4" transform="rotate(-25 200 108)" fill="none" stroke="#ff633c" stroke-width="1.6" opacity="0.61"/>
+<ellipse cx="200" cy="108" rx="88.5" ry="36.2" transform="rotate(-20 200 108)" fill="none" stroke="#ff633c" stroke-width="1.6" opacity="0.63"/>
+<ellipse cx="200" cy="108" rx="93" ry="38" transform="rotate(-15 200 108)" fill="none" stroke="#ff633c" stroke-width="1.6" opacity="0.65"/>
+<ellipse cx="200" cy="108" rx="97.5" ry="39.8" transform="rotate(-10 200 108)" fill="none" stroke="#ff633c" stroke-width="1.6" opacity="0.67"/>
+<ellipse cx="200" cy="108" rx="102" ry="41.6" transform="rotate(-5 200 108)" fill="none" stroke="#ff633c" stroke-width="1.6" opacity="0.69"/>
+<ellipse cx="200" cy="108" rx="106.5" ry="43.400000000000006" transform="rotate(0 200 108)" fill="none" stroke="#ff633c" stroke-width="1.6" opacity="0.71"/>
+<ellipse cx="200" cy="108" rx="111" ry="45.2" transform="rotate(5 200 108)" fill="none" stroke="#ff633c" stroke-width="1.6" opacity="0.73"/>
+<ellipse cx="200" cy="108" rx="115.5" ry="47" transform="rotate(10 200 108)" fill="none" stroke="#ff633c" stroke-width="1.6" opacity="0.75"/>
+<ellipse cx="200" cy="108" rx="120" ry="48.8" transform="rotate(15 200 108)" fill="none" stroke="#ff633c" stroke-width="1.6" opacity="0.77"/>
+<ellipse cx="200" cy="108" rx="124.5" ry="50.6" transform="rotate(20 200 108)" fill="none" stroke="#ff633c" stroke-width="1.6" opacity="0.79"/>
+<ellipse cx="200" cy="108" rx="129" ry="52.4" transform="rotate(25 200 108)" fill="none" stroke="#ff633c" stroke-width="1.6" opacity="0.81"/>
+<ellipse cx="200" cy="108" rx="133.5" ry="54.2" transform="rotate(30 200 108)" fill="none" stroke="#ff633c" stroke-width="1.6" opacity="0.83"/>
+<ellipse cx="200" cy="108" rx="138" ry="56" transform="rotate(35 200 108)" fill="none" stroke="#ff633c" stroke-width="1.6" opacity="0.85"/>
+<ellipse cx="200" cy="108" rx="142.5" ry="57.800000000000004" transform="rotate(40 200 108)" fill="none" stroke="#ff633c" stroke-width="1.6" opacity="0.87"/>
+<ellipse cx="200" cy="108" rx="147" ry="59.6" transform="rotate(45 200 108)" fill="none" stroke="#ff633c" stroke-width="1.6" opacity="0.89"/>
+<ellipse cx="200" cy="108" rx="151.5" ry="61.4" transform="rotate(50 200 108)" fill="none" stroke="#ff633c" stroke-width="1.6" opacity="0.91"/>
+<ellipse cx="200" cy="108" rx="156" ry="63.2" transform="rotate(55 200 108)" fill="none" stroke="#ff633c" stroke-width="1.6" opacity="0.93"/>
+<ellipse cx="200" cy="108" rx="160.5" ry="65" transform="rotate(60 200 108)" fill="none" stroke="#ff633c" stroke-width="1.6" opacity="0.95"/>
+</svg><div class="art-caption"><span>Runtime Rust · CUDA</span><span>DAIC01</span></div></div></section>
+<div class="metrics" aria-label="Contexto da última rodada"><div class="metric"><p class="label">Versão recente</p><div class="value" id="latest-version">0.11.9</div></div><div class="metric"><p class="label">Último registro</p><div class="value" id="latest-date" style="font-size:1.15rem">31/12/2026</div></div><div class="metric"><p class="label">Modelo de referência</p><div class="value" style="font-size:1.3rem">Qwen3 4B</div></div><div class="metric"><p class="label">Ambiente informado</p><div class="value" style="font-size:1.3rem">GPU3050</div></div></div>
+<p id="load-status" class="note" role="status">Carregando registros recentes…</p>
+<section class="section" id="resultados"><div class="section-head"><div><h2>Resultados de desempenho</h2><p class="muted">Comparação CUDA convencional e residente na rodada de geração.</p></div><a id="compare-link" href="runs/20261231T193037303Z-38cb3f7f.txt">Log da comparação ↗</a></div>
+<div class="split"><article class="panel"><p class="label">Velocidade de geração</p><div class="value dot" id="speed-gain">+14,8%</div><p class="muted">Variação observada em tokens por segundo.</p><div class="chart" id="speed-chart"><div class="bar-row"><div class="bar-label">Convencional <strong>2,292 tok/s</strong></div><div class="track"><div class="fill base" style="width:87.1%"></div></div></div><div class="bar-row"><div class="bar-label">Residente <strong>2,631 tok/s</strong></div><div class="track"><div class="fill" style="width:100%"></div></div></div></div></article>
+<article class="panel"><h3>Precisão do decoder</h3><span class="status fail" id="compare-status">Reprovado · código 1</span><div class="checks"><div class="check"><span>Top-1 iguais</span><strong id="top-value">16/16</strong></div><div class="check"><span>Maior erro L2 relativo</span><strong id="l2-value">0,06374632</strong></div><div class="check"><span>Limite da comparação</span><strong>0,01</strong></div></div><p class="muted small" id="compare-date">31/12/2026 · v0.11.9</p></article></div>
+<div class="split" style="margin-top:20px"><article class="panel"><h3>Prefill</h3><p class="muted small">Tempo em segundos · menor é melhor</p><div id="prefill-chart" class="chart"><p>Convencional 2,627 s · Residente 2,374 s</p></div></article><article class="panel"><h3>Decode</h3><p class="muted small">Tempo em segundos · menor é melhor</p><div id="decode-chart" class="chart"><p>Convencional 6,544 s · Residente 5,702 s</p></div></article></div>
+<p class="note">Uma rodada de 7 tokens de entrada e 16 passos. Os caminhos foram medidos em sequência e podem sofrer efeito de aquecimento. O top-1 usa tokens de referência forçados. <a href="analise-generation-compare-20261231.md">Ler análise técnica</a>.</p></section>
+<section class="section" id="componentes"><div class="section-head"><div><h2>Verificação por componente</h2><p class="muted">Diagnósticos isolados da camada testada.</p></div></div><div class="split">
+<article class="panel"><h3>Atenção residente</h3><p id="attention-result">L2 máx. 0,00000032 · camada 0 · lote 1</p><div class="links"><a id="attention-link" href="runs/20261231T193546965Z-2e1df4fb.txt">Abrir log ↗</a></div></article>
+<article class="panel"><h3>FFN residente</h3><p id="ffn-result">L2 0,00000037 · camada 0 · lote 1</p><div class="links"><a id="ffn-link" href="runs/20261231T193603684Z-fcbc9e31.txt">Abrir log ↗</a></div></article></div><p class="note">Ambos os processos terminaram com código 0 na camada 0. A cobertura é limitada. A comparação completa continua reprovada no registro disponível.</p></section>
+<section class="section" id="evolucao"><div class="section-head"><div><h2>Histórico de evolução</h2><p class="muted">Marcos registrados do runtime.</p></div></div>
+<div class="timeline">
+<div class="milestone"><h3>GGUF e Qwen3</h3><p>Leitura, desquantização Q4_K/Q6_K e operações do decoder em CPU.</p></div>
+<div class="milestone"><h3>v0.9–0.10 · CUDA e sessões</h3><p>Projeções CUDA opcionais, chat, amostragem e cache KV.</p></div>
+<div class="milestone"><h3>v0.11.0–0.11.4 · Chat</h3><p>Prefill em lote, streaming, cancelamento e gestão de contexto.</p></div>
+<div class="milestone"><h3>v0.11.5–0.11.8 · Operações residentes</h3><p>Perfil de transferências, atenção e FFN opcionais e comparação do decoder.</p></div>
+<div class="milestone"><h3>v0.11.9 · Avaliação</h3><p>Suíte de dez casos, relatórios e comparação numérica opcional. A qualidade das respostas exige revisão.</p></div></div></section>
+<section class="section" id="rodadas"><div class="section-head"><div><h2>Rodadas de execução</h2><p class="muted">Filtre por tarefa ou versão e consulte os registros.</p></div></div>
+<div class="filters"><label>Tarefa<select id="task-filter"><option value="">Todas</option></select></label><label>Versão<select id="version-filter"><option value="">Todas</option></select></label></div>
+<div class="table-wrap"><table><thead><tr><th scope="col">Data e hora · Brasília</th><th scope="col">Versão</th><th scope="col">Tarefa</th><th scope="col">Saída</th><th scope="col">Registro</th></tr></thead><tbody id="run-body"></tbody></table></div><p class="muted small" id="run-count"></p><div class="links"><a href="runs/index.json">Índice JSON</a><a href="https://github.com/iwerry/daic-lab-reports/tree/main/tools">Coletor e instruções</a></div></section>
+<section class="section" id="plano"><h2>Planejamento</h2><div class="checks"><div class="check"><span>Investigar diferenças do decoder residente</span><span class="status fail">Em análise</span></div><div class="check"><span>Ampliar testes de atenção, FFN e cache KV</span><span class="status unknown">Próximo</span></div><div class="check"><span>Repetir benchmarks em sequências variadas</span><span class="status unknown">Planejado</span></div><div class="check"><span>Pesquisa, agentes, armazenamento e LoRA</span><span class="status unknown">Planejado</span></div></div><p class="links"><a href="planejamento-atualizado.md">Planejamento completo ↗</a></p></section>
+<section class="section" id="auditoria"><h2>Organização e auditoria</h2><p class="lead">22 diretórios target históricos removidos. Ganho de espaço livre informado de 15,05 GiB.</p><p class="muted">O tamanho lógico dos caches era 17,16 GiB. Código ativo e modelos ficaram fora da limpeza.</p><div class="links"><a href="auditoria-historico-2026-12-31.md">Auditoria inicial</a><a href="verificacao-cache-2026-12-31.md">Verificação dos caches</a><a href="validacao-versao-0.11.9.md">Versão 0.11.9</a></div></section>
+<section class="section" id="limites"><h2>Limites das evidências</h2><p>O DAIC aperfeiçoa a inferência com pesos externos. Nenhum treinamento dos pesos foi demonstrado. Resultados isolados exigem repetição. Os logs completos e respostas permanecem locais.</p><div class="links"><a href="validacao-DAIC01.md">Validação no DAIC01</a><a href="benchmarks.csv">Benchmarks históricos</a><a href="arquivo-visao-anterior.html">Visão anterior</a></div></section>
+</main><footer class="shell foot"><span>DAIC · Draft AI Lab</span><a href="https://draftcreative.com.br/">Draft Creative Studio ↗</a><a href="#inicio">Voltar ao início ↑</a></footer>
+</body></html>
