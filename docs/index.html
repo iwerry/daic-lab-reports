@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>DAIC · Evolução do laboratório</title><link rel="stylesheet" href="style.css"></head>
-<body><header><div class="tag">DAIC · DRAFT AI LAB</div><nav aria-label="Seções"><a href="#resumo">Visão geral</a><a href="#evolucao">Evolução</a><a href="#medidas">Benchmarks</a><a href="#plano">Planejamento</a><a href="#organizacao">Organização</a><a href="#auditoria">Auditoria</a><a href="#limites">Limites</a></nav></header>
+<body><header><div class="tag">DAIC · DRAFT AI LAB</div><nav aria-label="Seções"><a href="#resumo">Visão geral</a><a href="#evolucao">Evolução</a><a href="#medidas">Benchmarks</a><a href="#plano">Planejamento</a><a href="#organizacao">Organização</a><a href="#auditoria">Auditoria</a><a href="#rodadas">Rodadas</a><a href="#limites">Limites</a></nav></header>
 <main><section id="resumo"><h1>Evolução do laboratório</h1><p class="muted">Relatório público · 31 de dezembro de 2026 · Runtime experimental em Rust</p>
 <div class="grid"><div class="card"><div class="number">35</div>Testes Rust aprovados no DAIC01</div><div class="card"><div class="number">12,9%</div>Redução do tempo de prefill no teste informado</div><div class="card"><div class="number">2.375 MiB</div>Pesos alocados na GPU no teste CUDA</div></div></section>
 <section id="evolucao"><h2>Evolução</h2>
@@ -29,6 +29,23 @@
 <tr><td>Treinamento e LoRA</td><td>Planejados</td></tr></tbody></table></section>
 <section id="organizacao"><h2>Organização e espaço</h2><p>Consolidação concluída em 31/12/2026. O histórico foi preservado.</p><div class="grid"><div class="card"><div class="number">17.784,28 MiB</div>Histórico · 41.559 arquivos</div><div class="card"><div class="number">1.173,50 MiB</div>Projeto ativo · 2.646 arquivos</div><div class="card"><div class="number">24,57 MiB</div>Setup anterior · 101 arquivos</div></div><p>O inventário mede espaço lógico. A análise por tipo de arquivo e a limpeza de caches ainda estão pendentes.</p><p><a href="organizacao-2026-12-31.md">Registro da organização</a> · <a href="validacao-versao-0.11.9.md">Validação da versão 0.11.9</a></p><p>Após corrigir o Cargo.lock a partir do backup, o runtime 0.11.9 compilou e os 35 testes passaram no Windows.</p></section>
 <section id="auditoria"><h2>Organização concluída</h2><div class="grid"><div class="card"><div class="number">15,05 GiB</div>Ganho de espaço livre informado</div><div class="card"><div class="number">22</div>Targets históricos removidos</div><div class="card"><div class="number">17,16 GiB</div>Tamanho lógico dos targets antes da limpeza</div></div><p>O histórico tinha 17,37 GiB antes da limpeza. A diferença entre tamanho lógico e espaço livre recuperado não foi investigada. O código ativo e os modelos ficaram fora da limpeza.</p><p><a href="auditoria-historico-2026-12-31.md">Auditoria inicial</a> · <a href="verificacao-cache-2026-12-31.md">Verificação dos marcadores</a> · <a href="planejamento-atualizado.md">Planejamento revisado</a></p></section>
+<section id="rodadas"><h2>Rodadas de execução</h2><p>Relatórios de texto com versão, horário, métricas e código de saída. Logs completos e respostas permanecem locais.</p>
+<article><h3>Session benchmark · v0.11.9</h3><p>6 de 7 tokens reutilizados. Prefill de 2,633 s para 0,434 s na repetição. Velocidade após o primeiro token de 2,284 e 2,329 tokens/s.</p><p class="muted">Uma sessão informada. A resposta atingiu o limite de 16 tokens. Qualidade ainda não avaliada.</p></article>
+<ul id="recent-runs"><li><a href="runs/20261231-session-bench-DAIC01-01.txt">Registro inicial · session-bench · 0.11.9</a></li></ul>
+<p><a href="runs/index.json">Índice de rodadas em JSON</a> · <a href="https://github.com/iwerry/daic-lab-reports/tree/main/tools">Coletor e instruções</a></p>
+<script>
+fetch('runs/index.json', {cache:'no-store'}).then(r => {if (!r.ok) throw Error(r.status); return r.json()}).then(runs => {
+  if (!Array.isArray(runs) || !runs.length) return;
+  const list = document.getElementById('recent-runs');
+  const items = runs.slice(0, 30).filter(r => typeof r.file === 'string' && /^[A-Za-z0-9_-]+\.txt$/.test(r.file)).map(r => {
+    const li = document.createElement('li'), a = document.createElement('a');
+    a.href = 'runs/' + r.file;
+    a.textContent = [r.started || r.recorded_at || 'horário não informado', r.task, r.version].join(' · ');
+    li.appendChild(a); return li;
+  });
+  if (items.length) list.replaceChildren(...items);
+}).catch(() => {});
+</script></section>
 <section id="limites"><h2>Limites e evidências</h2><p>O projeto aperfeiçoa a inferência com pesos externos. Nenhum treinamento dos pesos foi demonstrado. Resultados de uma sequência têm alcance limitado. A lista de camadas do cuda-check omitiu a camada 22 enquanto o prefill informou 36 camadas. Investigar essa diferença.</p>
 <p>Consulte o <a href="validacao-DAIC01.md">registro da validação</a> e os <a href="benchmarks.csv">dados de benchmark</a>.</p></section>
 </main><footer>Relatório público · DAIC</footer></body></html>
